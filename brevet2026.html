@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brevet 2026 — Révisions Complètes 3ème</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f2eb;
+  --bg2: #edeadf;
+  --card: #ffffff;
+  --text: #1a1a2e;
+  --text2: #4a4a6a;
+  --accent-math: #e63946;
+  --accent-fr: #2563eb;
+  --accent-hist: #d97706;
+  --accent-svt: #16a34a;
+  --accent-physique: #7c3aed;
+  --accent-geo: #0891b2;
+  --border: rgba(26,26,46,0.1);
+  --shadow: 0 4px 24px rgba(26,26,46,0.08);
+  --radius: 12px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  overflow-x: hidden;
+}
+
+/* LOADER */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--text);
+  z-index: 9999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: opacity 0.6s ease;
+}
+.loader-text {
+  font-family: 'Instrument Serif', serif;
+  font-size: 2.5rem;
+  color: var(--bg);
+  margin-bottom: 1.5rem;
+  letter-spacing: 2px;
+}
+.loader-bar-wrap {
+  width: 200px; height: 3px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.loader-bar {
+  height: 100%; width: 0;
+  background: #e63946;
+  border-radius: 4px;
+  animation: load-anim 1.5s ease forwards;
+}
+@keyframes load-anim { to { width: 100%; } }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(245,242,235,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  height: 64px;
+  display: flex; align-items: center;
+  padding: 0 2rem;
+  gap: 2rem;
+}
+.nav-brand {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+.nav-brand span { color: var(--accent-math); }
+.nav-links {
+  display: flex; gap: 0.25rem;
+  list-style: none;
+  overflow-x: auto;
+  flex: 1;
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a {
+  display: block;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  color: var(--text2);
+  border-radius: 20px;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.nav-links a:hover { background: var(--text); color: var(--bg); }
+.nav-score {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.8rem; font-weight: 700;
+  color: var(--accent-svt);
+  white-space: nowrap;
+}
+#progress-bar {
+  position: fixed; top: 64px; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-math), var(--accent-fr), var(--accent-hist));
+  z-index: 99;
+  width: 0; transition: width 0.1s;
+}
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  padding: 80px 2rem 4rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 15% 40%, rgba(230,57,70,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 60%, rgba(37,99,235,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 90%, rgba(16,163,74,0.06) 0%, transparent 50%),
+    var(--bg);
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--text);
+  color: var(--bg);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  animation: fadeUp 0.8s ease both;
+}
+.hero-badge::before { content: '📅'; }
+.hero-h1 {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: -2px;
+  margin-bottom: 1rem;
+  animation: fadeUp 0.8s ease 0.15s both;
+}
+.hero-h1 em { font-style: italic; color: var(--accent-math); }
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--text2);
+  max-width: 560px;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.8s ease 0.3s both;
+}
+.hero-matières {
+  display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;
+  margin-bottom: 3rem;
+  animation: fadeUp 0.8s ease 0.45s both;
+}
+.matiere-pill {
+  display: flex; align-items: center; gap: 0.4rem;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #fff;
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.matiere-pill:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.18); }
+.pill-math { background: var(--accent-math); }
+.pill-fr { background: var(--accent-fr); }
+.pill-hist { background: var(--accent-hist); }
+.pill-svt { background: var(--accent-svt); }
+.pill-physique { background: var(--accent-physique); }
+.pill-geo { background: var(--accent-geo); }
+
+.hero-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1rem; max-width: 480px; width: 100%;
+  animation: fadeUp 0.8s ease 0.6s both;
+}
+.stat-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.stat-num {
+  font-family: 'Instrument Serif', serif;
+  font-size: 2.5rem;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+.stat-label { font-size: 0.75rem; color: var(--text2); font-weight: 600; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(20px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+/* SECTION LAYOUT */
+.section-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+.section-header {
+  display: flex; align-items: flex-end; gap: 1rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--text);
+}
+.section-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text2);
+  padding-bottom: 4px;
+}
+.section-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+  letter-spacing: -1px;
+}
+.section-icon { font-size: 2rem; margin-left: auto; }
+.section-color-bar {
+  height: 4px;
+  border-radius: 2px;
+  margin-bottom: 2.5rem;
+}
+
+/* MATIERE SECTION BG */
+.section-math { background: linear-gradient(180deg, rgba(230,57,70,0.04) 0%, transparent 100%); }
+.section-fr { background: linear-gradient(180deg, rgba(37,99,235,0.04) 0%, transparent 100%); }
+.section-hist { background: linear-gradient(180deg, rgba(217,119,6,0.04) 0%, transparent 100%); }
+.section-svt { background: linear-gradient(180deg, rgba(22,163,74,0.04) 0%, transparent 100%); }
+.section-physique { background: linear-gradient(180deg, rgba(124,58,237,0.04) 0%, transparent 100%); }
+.section-geo { background: linear-gradient(180deg, rgba(8,145,178,0.04) 0%, transparent 100%); }
+
+/* CARDS */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  transition: all 0.2s;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(26,26,46,0.12); }
+.card-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  color: #fff;
+  margin-bottom: 0.75rem;
+}
+.card h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+.card p, .card li {
+  font-size: 0.875rem;
+  color: var(--text2);
+  line-height: 1.7;
+}
+.card ul { list-style: none; }
+.card ul li { padding: 0.2rem 0; padding-left: 1.2rem; position: relative; }
+.card ul li::before { content: '→'; position: absolute; left: 0; opacity: 0.5; font-size: 0.75rem; top: 0.35rem; }
+
+/* FORMULE BOXES */
+.formule-box {
+  background: var(--bg2);
+  border-left: 4px solid currentColor;
+  border-radius: 0 8px 8px 0;
+  padding: 0.75rem 1rem;
+  margin: 0.5rem 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ACCORDION */
+.accordion { margin-bottom: 0.75rem; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--card); }
+.accordion-header {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 1rem 1.5rem;
+  text-align: left;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: background 0.2s;
+}
+.accordion-header:hover { background: var(--bg2); }
+.accordion-icon { font-size: 1.1rem; transition: transform 0.3s; flex-shrink: 0; }
+.accordion-header.open .accordion-icon { transform: rotate(45deg); }
+.accordion-body { display: none; padding: 0 1.5rem 1.25rem; }
+.accordion-body.open { display: block; animation: fadeUp 0.3s ease; }
+.accordion-body p, .accordion-body li { font-size: 0.875rem; color: var(--text2); line-height: 1.8; }
+.accordion-body ul { list-style: none; margin-top: 0.5rem; }
+.accordion-body ul li { padding: 0.25rem 0; padding-left: 1.5rem; position: relative; }
+.accordion-body ul li::before { content: '•'; position: absolute; left: 0.5rem; color: inherit; }
+.accordion-body .formule-box { margin-top: 0.75rem; }
+
+/* QUIZ */
+.quiz-section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  margin-top: 2rem;
+}
+.quiz-section h3 { font-size: 1.2rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; }
+.quiz-q { margin-bottom: 1.5rem; }
+.quiz-q p { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.75rem; line-height: 1.5; }
+.quiz-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.5rem; }
+.quiz-opt {
+  padding: 0.6rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  cursor: pointer;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: left;
+  transition: all 0.2s;
+}
+.quiz-opt:hover { border-color: var(--text); background: var(--bg2); }
+.quiz-opt.correct { border-color: var(--accent-svt); background: rgba(22,163,74,0.08); color: var(--accent-svt); }
+.quiz-opt.wrong { border-color: var(--accent-math); background: rgba(230,57,70,0.08); color: var(--accent-math); }
+.quiz-feedback { margin-top: 0.5rem; font-size: 0.8rem; font-weight: 700; display: none; }
+.quiz-feedback.show { display: block; }
+
+/* TIMELINE */
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before { content: ''; position: absolute; left: 6px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+.tl-item { position: relative; margin-bottom: 1.5rem; }
+.tl-item::before {
+  content: '';
+  position: absolute; left: -1.75rem; top: 6px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 2px solid currentColor;
+}
+.tl-date { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 600; margin-bottom: 0.25rem; }
+.tl-content { font-size: 0.875rem; color: var(--text2); line-height: 1.7; }
+.tl-content strong { color: var(--text); }
+
+/* TABLE */
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th { background: var(--text); color: var(--bg); padding: 0.75rem 1rem; text-align: left; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; }
+td { padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); color: var(--text2); }
+tr:hover td { background: var(--bg2); }
+
+/* MÉTHODE BOX */
+.methode-box {
+  background: var(--text);
+  color: var(--bg);
+  border-radius: var(--radius);
+  padding: 1.5rem 2rem;
+  margin: 1rem 0;
+}
+.methode-box h4 { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1rem; opacity: 0.6; }
+.methode-box ol { padding-left: 1.5rem; }
+.methode-box ol li { font-size: 0.875rem; line-height: 1.8; opacity: 0.9; }
+.methode-box ol li + li { margin-top: 0.25rem; }
+
+/* HIGHLIGHT BOX */
+.highlight-box {
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  margin: 1rem 0;
+  border-left: 4px solid currentColor;
+}
+.highlight-box.warning { background: rgba(217,119,6,0.08); color: var(--accent-hist); }
+.highlight-box.info { background: rgba(37,99,235,0.08); color: var(--accent-fr); }
+.highlight-box.success { background: rgba(22,163,74,0.08); color: var(--accent-svt); }
+.highlight-box p { font-size: 0.875rem; line-height: 1.7; color: var(--text); }
+.highlight-box strong { color: inherit; }
+
+/* PROGRESS TRACKER */
+#tracker {
+  position: fixed;
+  bottom: 1.5rem; right: 1.5rem;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 50px;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  z-index: 200;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  display: flex; align-items: center; gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+#tracker:hover { transform: scale(1.05); }
+
+/* COMPTEUR REVISION */
+#counter-modal {
+  position: fixed; inset: 0;
+  background: rgba(26,26,46,0.7);
+  z-index: 300;
+  display: none; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+#counter-modal.open { display: flex; }
+.counter-panel {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 2.5rem;
+  max-width: 400px; width: 90%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  animation: fadeUp 0.3s ease;
+}
+.counter-panel h2 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+.counter-panel p { font-size: 0.85rem; color: var(--text2); margin-bottom: 1.5rem; }
+.progress-items { display: flex; flex-direction: column; gap: 0.75rem; }
+.progress-item { display: flex; align-items: center; gap: 1rem; }
+.progress-item label { font-size: 0.85rem; font-weight: 700; width: 120px; }
+.progress-track { flex: 1; height: 8px; background: var(--bg2); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 4px; transition: width 0.5s ease; }
+.progress-pct { font-size: 0.75rem; font-weight: 700; width: 36px; text-align: right; }
+.close-modal { margin-top: 1.5rem; width: 100%; padding: 0.75rem; background: var(--text); color: var(--bg); border: none; border-radius: 8px; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+
+/* TWO COLS */
+.two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+@media (max-width: 640px) { .two-cols { grid-template-columns: 1fr; } }
+
+/* FOOTER */
+footer {
+  background: var(--text);
+  color: var(--bg);
+  text-align: center;
+  padding: 3rem 2rem;
+}
+footer h3 { font-family: 'Instrument Serif', serif; font-size: 1.8rem; margin-bottom: 0.5rem; }
+footer p { font-size: 0.85rem; opacity: 0.6; }
+
+/* RESPONSIVE NAV */
+@media (max-width: 768px) {
+  .nav-links { gap: 0; }
+  .hero-stats { grid-template-columns: repeat(3,1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-text">Brevet 2026</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+</div>
+
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Brevet <span>2026</span></div>
+  <ul class="nav-links">
+    <li><a href="#maths">📐 Maths</a></li>
+    <li><a href="#francais">📖 Français</a></li>
+    <li><a href="#histoire">🏛️ Histoire</a></li>
+    <li><a href="#geo">🌍 Géo</a></li>
+    <li><a href="#svt">🔬 SVT</a></li>
+    <li><a href="#physique">⚗️ Physique</a></li>
+    <li><a href="#methodes">✏️ Méthodes</a></li>
+    <li><a href="#quiz">🎯 Quiz</a></li>
+  </ul>
+  <div class="nav-score" id="nav-score">🏆 Score: 0</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge">Diplôme National du Brevet — Juin 2026</div>
+  <h1 class="hero-h1">Révisions<br><em>complètes</em><br>3ème</h1>
+  <p class="hero-sub">Tout ce qu'il faut savoir pour décrocher une excellente note au Brevet. Fiches, formules, chronologie, méthodes et quiz interactifs.</p>
+  <div class="hero-matières">
+    <a href="#maths" class="matiere-pill pill-math">📐 Mathématiques</a>
+    <a href="#francais" class="matiere-pill pill-fr">📖 Français</a>
+    <a href="#histoire" class="matiere-pill pill-hist">🏛️ Histoire</a>
+    <a href="#geo" class="matiere-pill pill-geo">🌍 Géographie</a>
+    <a href="#svt" class="matiere-pill pill-svt">🔬 SVT</a>
+    <a href="#physique" class="matiere-pill pill-physique">⚗️ Physique-Chimie</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--accent-math)">6</div>
+      <div class="stat-label">Matières</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--accent-fr)">80+</div>
+      <div class="stat-label">Fiches</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--accent-svt)">30+</div>
+      <div class="stat-label">Quiz</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== MATHÉMATIQUES ============================== -->
+<section id="maths" class="section-math">
+<div class="section-wrap">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title" style="color:var(--accent-math)">Mathématiques</h2>
+    <span class="section-icon">📐</span>
+  </div>
+  <div style="height:4px;background:var(--accent-math);border-radius:2px;margin-bottom:2.5rem;"></div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-math)">Algèbre</span>
+      <h3>Calcul littéral & Équations</h3>
+      <ul>
+        <li>Développer : a(b+c) = ab + ac</li>
+        <li>Factoriser : ab + ac = a(b+c)</li>
+        <li>Identités remarquables :</li>
+      </ul>
+      <div class="formule-box" style="color:var(--accent-math)">(a+b)² = a² + 2ab + b²</div>
+      <div class="formule-box" style="color:var(--accent-math)">(a-b)² = a² - 2ab + b²</div>
+      <div class="formule-box" style="color:var(--accent-math)">(a+b)(a-b) = a² - b²</div>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-math)">Géométrie</span>
+      <h3>Théorème de Pythagore</h3>
+      <p>Dans un triangle rectangle en C :</p>
+      <div class="formule-box" style="color:var(--accent-math)">AB² = AC² + BC²</div>
+      <p style="margin-top:0.75rem;">La <strong>réciproque</strong> : si AB² = AC² + BC² alors le triangle est rectangle en C.</p>
+      <div class="highlight-box info" style="margin-top:0.75rem;">
+        <p>⚡ <strong>Astuce :</strong> Pour retrouver un côté : AB = √(AC² + BC²)</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-math)">Géométrie</span>
+      <h3>Théorème de Thalès</h3>
+      <p>Si (DE) ∥ (BC) dans le triangle ABC :</p>
+      <div class="formule-box" style="color:var(--accent-math)">AD/AB = AE/AC = DE/BC</div>
+      <ul style="margin-top:0.75rem;">
+        <li>On peut calculer une longueur inconnue</li>
+        <li>Réciproque : prouver que deux droites sont parallèles</li>
+        <li>Bien identifier le point de réduction !</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-math)">Statistiques</span>
+      <h3>Statistiques & Probabilités</h3>
+      <ul>
+        <li><strong>Moyenne :</strong> somme ÷ effectif total</li>
+        <li><strong>Médiane :</strong> valeur centrale (50% de chaque côté)</li>
+        <li><strong>Étendue :</strong> max − min</li>
+        <li><strong>Fréquence :</strong> effectif ÷ effectif total × 100</li>
+        <li><strong>Probabilité :</strong> issues favorables ÷ issues totales</li>
+      </ul>
+      <div class="formule-box" style="color:var(--accent-math)">p(A) = nombre de cas favorables / nombre de cas possibles</div>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-math)">Fonctions</span>
+      <h3>Fonctions & Graphiques</h3>
+      <ul>
+        <li><strong>Fonction linéaire :</strong> f(x) = ax (passe par O)</li>
+        <li><strong>Fonction affine :</strong> f(x) = ax + b</li>
+        <li>a = coefficient directeur (pente)</li>
+        <li>b = ordonnée à l'origine</li>
+        <li>Tableau de valeurs → courbe</li>
+      </ul>
+      <div class="formule-box" style="color:var(--accent-math)">a = (y₂ - y₁) / (x₂ - x₁)</div>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-math)">Géométrie</span>
+      <h3>Aires & Volumes</h3>
+      <ul>
+        <li><strong>Carré :</strong> A = c²</li>
+        <li><strong>Rectangle :</strong> A = L × l</li>
+        <li><strong>Triangle :</strong> A = (b × h) / 2</li>
+        <li><strong>Disque :</strong> A = π × r²</li>
+        <li><strong>Cube :</strong> V = a³</li>
+        <li><strong>Pavé :</strong> V = L × l × h</li>
+        <li><strong>Cylindre :</strong> V = π × r² × h</li>
+        <li><strong>Cône :</strong> V = (π × r² × h) / 3</li>
+        <li><strong>Sphère :</strong> V = (4/3) × π × r³</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-math)">Nombres</span>
+      <h3>Puissances & Racines</h3>
+      <ul>
+        <li>aⁿ × aᵐ = aⁿ⁺ᵐ</li>
+        <li>aⁿ ÷ aᵐ = aⁿ⁻ᵐ</li>
+        <li>(aⁿ)ᵐ = aⁿˣᵐ</li>
+        <li>a⁰ = 1 (a ≠ 0)</li>
+        <li>a⁻ⁿ = 1/aⁿ</li>
+      </ul>
+      <div class="formule-box" style="color:var(--accent-math)">√(a × b) = √a × √b</div>
+      <div class="formule-box" style="color:var(--accent-math)">√(a/b) = √a / √b</div>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-math)">Trigonométrie</span>
+      <h3>Trigonométrie (triangle rectangle)</h3>
+      <div class="formule-box" style="color:var(--accent-math)">cos(α) = côté adjacent / hypoténuse</div>
+      <div class="formule-box" style="color:var(--accent-math)">sin(α) = côté opposé / hypoténuse</div>
+      <div class="formule-box" style="color:var(--accent-math)">tan(α) = côté opposé / côté adjacent</div>
+      <div class="highlight-box warning" style="margin-top:0.75rem;">
+        <p><strong>Moyen mémo :</strong> SOH-CAH-TOA (Sin=Opp/Hyp, Cos=Adj/Hyp, Tan=Opp/Adj)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accordions Maths -->
+  <div class="accordion">
+    <button class="accordion-header" onclick="toggleAcc(this)">
+      📊 Équations du premier degré — méthode complète
+      <span class="accordion-icon">+</span>
+    </button>
+    <div class="accordion-body">
+      <p>Pour résoudre ax + b = c :</p>
+      <ol style="padding-left:1.5rem;margin-top:0.5rem;">
+        <li style="padding:0.2rem 0">Passer les termes avec x d'un côté, les constantes de l'autre</li>
+        <li style="padding:0.2rem 0">Effectuer l'addition/soustraction</li>
+        <li style="padding:0.2rem 0">Diviser par le coefficient de x</li>
+        <li style="padding:0.2rem 0">Vérifier en remplaçant x par la solution</li>
+      </ol>
+      <div class="formule-box" style="color:var(--accent-math);margin-top:0.75rem;">Exemple : 3x + 5 = 14 → 3x = 9 → x = 3</div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-header" onclick="toggleAcc(this)">
+      📐 Angles et propriétés géométriques essentielles
+      <span class="accordion-icon">+</span>
+    </button>
+    <div class="accordion-body">
+      <ul>
+        <li>Angles alternes-internes : égaux si droites parallèles</li>
+        <li>Angles correspondants : égaux si droites parallèles</li>
+        <li>Angles co-internes : supplémentaires (somme = 180°)</li>
+        <li>La somme des angles d'un triangle = 180°</li>
+        <li>La somme des angles d'un quadrilatère = 360°</li>
+        <li>Angle inscrit = moitié de l'angle au centre (même arc)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-header" onclick="toggleAcc(this)">
+      🔢 Fractions, pourcentages et proportionnalité
+      <span class="accordion-icon">+</span>
+    </button>
+    <div class="accordion-body">
+      <ul>
+        <li><strong>Augmentation de t% :</strong> multiplier par (1 + t/100)</li>
+        <li><strong>Diminution de t% :</strong> multiplier par (1 - t/100)</li>
+        <li><strong>Taux d'évolution :</strong> (valeur finale - valeur initiale) / valeur initiale × 100</li>
+        <li><strong>Règle de trois :</strong> si a → b, alors c → (b × c) / a</li>
+      </ul>
+      <div class="formule-box" style="color:var(--accent-math)">Taux (%) = (Valeur finale - Valeur initiale) / Valeur initiale × 100</div>
+    </div>
+  </div>
+
+  <!-- QUIZ MATHS -->
+  <div class="quiz-section">
+    <h3>🎯 Quiz Mathématiques</h3>
+    <div class="quiz-q" id="qm1">
+      <p>1. Dans un triangle rectangle, l'hypoténuse mesure 13 cm et un côté mesure 5 cm. Quel est le troisième côté ?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qm1','12 cm')">8 cm</button>
+        <button class="quiz-opt" onclick="checkQ(this,'correct','qm1','12 cm')">12 cm</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qm1','12 cm')">10 cm</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qm1','12 cm')">11 cm</button>
+      </div>
+      <p class="quiz-feedback" id="fb-qm1"></p>
+    </div>
+    <div class="quiz-q" id="qm2">
+      <p>2. Développer : (x + 3)²</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qm2','x² + 6x + 9')">x² + 9</button>
+        <button class="quiz-opt" onclick="checkQ(this,'correct','qm2','x² + 6x + 9')">x² + 6x + 9</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qm2','x² + 6x + 9')">x² + 3x + 9</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qm2','x² + 6x + 9')">2x + 6</button>
+      </div>
+      <p class="quiz-feedback" id="fb-qm2"></p>
+    </div>
+    <div class="quiz-q" id="qm3">
+      <p>3. La probabilité d'obtenir un nombre pair en lançant un dé équilibré est :</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qm3','1/2')">1/3</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qm3','1/2')">2/3</button>
+        <button class="quiz-opt" onclick="checkQ(this,'correct','qm3','1/2')">1/2</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qm3','1/2')">1/6</button>
+      </div>
+      <p class="quiz-feedback" id="fb-qm3"></p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============================== FRANÇAIS ============================== -->
+<section id="francais" class="section-fr">
+<div class="section-wrap">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title" style="color:var(--accent-fr)">Français</h2>
+    <span class="section-icon">📖</span>
+  </div>
+  <div style="height:4px;background:var(--accent-fr);border-radius:2px;margin-bottom:2.5rem;"></div>
+
+  <div class="methode-box">
+    <h4>Méthode — Le commentaire de texte au brevet</h4>
+    <ol>
+      <li>Lire attentivement le texte (2 fois)</li>
+      <li>Identifier le genre littéraire et le registre (lyrique, épique, comique, tragique…)</li>
+      <li>Repérer les procédés stylistiques et leurs effets</li>
+      <li>Construire un plan en 2-3 axes autour d'une idée directrice</li>
+      <li>Rédiger avec des citations et analyses précises</li>
+    </ol>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-fr)">Grammaire</span>
+      <h3>Les Propositions</h3>
+      <ul>
+        <li><strong>Principale :</strong> phrase de base, indépendante</li>
+        <li><strong>Subordonnée relative :</strong> introduite par qui, que, dont, où…</li>
+        <li><strong>Sub. conjonctive :</strong> que, parce que, bien que…</li>
+        <li><strong>Sub. interrogative indirecte :</strong> je me demande si/ce que…</li>
+        <li><strong>Sub. infinitive :</strong> sujet différent du verbe principal</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-fr)">Figures de style</span>
+      <h3>Figures de Style Essentielles</h3>
+      <ul>
+        <li><strong>Métaphore :</strong> comparaison sans outil (La vie est un voyage)</li>
+        <li><strong>Comparaison :</strong> avec outil (comme, tel, pareil à…)</li>
+        <li><strong>Personnification :</strong> objet doté de traits humains</li>
+        <li><strong>Hyperbole :</strong> exagération (j'ai mille fois dit…)</li>
+        <li><strong>Anaphore :</strong> répétition en début de phrase</li>
+        <li><strong>Antithèse :</strong> opposition de deux idées</li>
+        <li><strong>Litote :</strong> dire moins pour suggérer plus</li>
+        <li><strong>Ironie :</strong> dire le contraire de ce qu'on pense</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-fr)">Conjugaison</span>
+      <h3>Temps Clés à Maîtriser</h3>
+      <ul>
+        <li><strong>Présent :</strong> action en cours / vérité générale</li>
+        <li><strong>Imparfait :</strong> description, action répétée (passé)</li>
+        <li><strong>Passé simple :</strong> action ponctuelle dans un récit</li>
+        <li><strong>Futur simple :</strong> action à venir</li>
+        <li><strong>Conditionnel présent :</strong> hypothèse, politesse</li>
+        <li><strong>Subjonctif :</strong> doute, souhait, nécessité</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-fr)">Genres</span>
+      <h3>Genres & Registres Littéraires</h3>
+      <ul>
+        <li><strong>Épique :</strong> grandeur, héroïsme, amplification</li>
+        <li><strong>Lyrique :</strong> expression des sentiments, "je"</li>
+        <li><strong>Tragique :</strong> fatalité, malheur inévitable</li>
+        <li><strong>Comique :</strong> rire (ironie, caricature, quiproquo)</li>
+        <li><strong>Pathétique :</strong> pitié, compassion, larmes</li>
+        <li><strong>Réaliste :</strong> description précise du réel</li>
+        <li><strong>Fantastique :</strong> intrusion du surnaturel</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-fr)">Rédaction</span>
+      <h3>Dissertation & Rédaction</h3>
+      <ul>
+        <li>Introduction : accroche + contextualisation + problématique + annonce de plan</li>
+        <li>Développement : 2-3 parties avec arguments + exemples</li>
+        <li>Conclusion : bilan + ouverture</li>
+        <li>Connecteurs logiques : certes, cependant, de plus, ainsi, en revanche…</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-fr)">Orthographe</span>
+      <h3>Pièges Orthographiques Fréquents</h3>
+      <ul>
+        <li><strong>a / à :</strong> remplacer par "avait" → si oui = a</li>
+        <li><strong>ou / où :</strong> remplacer par "ou bien" → si possible = ou</li>
+        <li><strong>ces / ses / c'est / s'est :</strong> ces (pluriel), ses (possessif)</li>
+        <li><strong>leur / leurs :</strong> leurs si plusieurs possesseurs + pluriel</li>
+        <li><strong>quand / quant / qu'en :</strong> quand = lorsque</li>
+        <li><strong>Accord du participe passé :</strong> avec être → accord sujet</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-header" onclick="toggleAcc(this)">
+      📝 Lecture d'un texte narratif — comment l'analyser ?
+      <span class="accordion-icon">+</span>
+    </button>
+    <div class="accordion-body">
+      <ul>
+        <li><strong>Narrateur :</strong> omniscient (tout sait), interne (participe), externe (observe)</li>
+        <li><strong>Focalisation :</strong> zéro (narrateur omniscient), interne (personnage), externe (caméra)</li>
+        <li><strong>Champ lexical :</strong> regrouper les mots d'un même thème</li>
+        <li><strong>Tonalité dominante :</strong> quelle émotion domine le texte ?</li>
+        <li><strong>Temps verbaux :</strong> imparfait (arrière-plan) / passé simple (actions)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-header" onclick="toggleAcc(this)">
+      ✍️ Écrire un texte argumentatif — plan et connecteurs
+      <span class="accordion-icon">+</span>
+    </button>
+    <div class="accordion-body">
+      <p><strong>Connecteurs d'addition :</strong> de plus, en outre, par ailleurs, également</p>
+      <p><strong>Connecteurs d'opposition :</strong> cependant, néanmoins, pourtant, en revanche, or</p>
+      <p><strong>Connecteurs de cause :</strong> car, parce que, en effet, puisque</p>
+      <p><strong>Connecteurs de conséquence :</strong> donc, ainsi, c'est pourquoi, par conséquent</p>
+      <p><strong>Connecteurs d'illustration :</strong> par exemple, ainsi, c'est le cas de, notamment</p>
+    </div>
+  </div>
+
+  <!-- QUIZ FRANÇAIS -->
+  <div class="quiz-section">
+    <h3>🎯 Quiz Français</h3>
+    <div class="quiz-q" id="qf1">
+      <p>1. "Sa voix est douce comme le miel" est un exemple de :</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qf1','comparaison')">Métaphore</button>
+        <button class="quiz-opt" onclick="checkQ(this,'correct','qf1','comparaison')">Comparaison</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qf1','comparaison')">Hyperbole</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qf1','comparaison')">Personnification</button>
+      </div>
+      <p class="quiz-feedback" id="fb-qf1"></p>
+    </div>
+    <div class="quiz-q" id="qf2">
+      <p>2. Quel temps exprime une action passée, ponctuelle et révolue dans un récit littéraire ?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qf2','passé simple')">Imparfait</button>
+        <button class="quiz-opt" onclick="checkQ(this,'correct','qf2','passé simple')">Passé simple</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qf2','passé simple')">Passé composé</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qf2','passé simple')">Plus-que-parfait</button>
+      </div>
+      <p class="quiz-feedback" id="fb-qf2"></p>
+    </div>
+    <div class="quiz-q" id="qf3">
+      <p>3. "Il ne fait pas chaud" pour dire "il fait très froid" est :</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qf3','une litote')">Une hyperbole</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qf3','une litote')">Une antithèse</button>
+        <button class="quiz-opt" onclick="checkQ(this,'correct','qf3','une litote')">Une litote</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qf3','une litote')">Une ironie</button>
+      </div>
+      <p class="quiz-feedback" id="fb-qf3"></p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============================== HISTOIRE ============================== -->
+<section id="histoire" class="section-hist">
+<div class="section-wrap">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title" style="color:var(--accent-hist)">Histoire</h2>
+    <span class="section-icon">🏛️</span>
+  </div>
+  <div style="height:4px;background:var(--accent-hist);border-radius:2px;margin-bottom:2.5rem;"></div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-hist)">XXe siècle</span>
+      <h3>La Première Guerre Mondiale (1914-1918)</h3>
+      <ul>
+        <li>Déclenchée par l'assassinat de François-Ferdinand (28 juin 1914)</li>
+        <li>Deux camps : Triple Entente (France, Royaume-Uni, Russie) vs Triple Alliance</li>
+        <li>Guerre de tranchées : conditions inhumaines</li>
+        <li>Batailles clés : Verdun (1916), la Somme</li>
+        <li>Révolution russe → sortie de la Russie (1917)</li>
+        <li>Armistice : 11 novembre 1918 — 10 millions de morts</li>
+        <li>Traité de Versailles (1919) : conditions humiliantes pour l'Allemagne</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-hist)">XXe siècle</span>
+      <h3>La Seconde Guerre Mondiale (1939-1945)</h3>
+      <ul>
+        <li>1er septembre 1939 : invasion de la Pologne par Hitler</li>
+        <li>Chute de la France (juin 1940) — Armistice — Régime de Vichy</li>
+        <li>Appel du 18 juin 1940 : De Gaulle, résistance extérieure</li>
+        <li>Shoah : génocide de 6 millions de Juifs par les nazis</li>
+        <li>Débarquement en Normandie : 6 juin 1944</li>
+        <li>Libération de Paris : août 1944</li>
+        <li>Mai 1945 : capitulation allemande — Août 1945 : bombes atomiques, Japon</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-hist)">Guerre Froide</span>
+      <h3>La Guerre Froide (1947-1991)</h3>
+      <ul>
+        <li>Opposition USA (capitalisme) vs URSS (communisme)</li>
+        <li>Doctrine Truman (1947) + Plan Marshall</li>
+        <li>Blocus de Berlin (1948-49) — création de l'OTAN</li>
+        <li>Guerre de Corée (1950-53) — Crise de Cuba (1962)</li>
+        <li>Mur de Berlin : construit en 1961, tombé en 1989</li>
+        <li>Chute de l'URSS : 1991 → fin de la Guerre Froide</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-hist)">France</span>
+      <h3>La France sous la IVe et Ve République</h3>
+      <ul>
+        <li>IVe République (1946-1958) : instabilité gouvernementale</li>
+        <li>Guerre d'Algérie (1954-1962) → crise politique</li>
+        <li>De Gaulle fonde la Ve République (1958) : renforcement du pouvoir exécutif</li>
+        <li>Mai 68 : grèves, mouvements sociaux et culturels</li>
+        <li>Construction européenne : CEE → Union Européenne (1992)</li>
+        <li>Mondialisation et société de consommation (après 1945)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-hist)">Décolonisation</span>
+      <h3>Décolonisation & Tiers-Monde</h3>
+      <ul>
+        <li>Après 1945 : vague de décolonisations</li>
+        <li>Inde indépendante (1947) — Gandhi et non-violence</li>
+        <li>Guerre d'Indochine (1946-1954) — Défaite à Diên Biên Phu</li>
+        <li>Guerre d'Algérie (1954-1962) — Accords d'Évian</li>
+        <li>Conférence de Bandung (1955) : mouvement des non-alignés</li>
+        <li>Apartheid en Afrique du Sud — Nelson Mandela</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-hist)">Monde actuel</span>
+      <h3>Le Monde depuis 1991</h3>
+      <ul>
+        <li>Fin de la Guerre Froide → monde unipolaire (USA)</li>
+        <li>Guerres du Golfe (1991, 2003)</li>
+        <li>Attentats du 11 septembre 2001 — guerre contre le terrorisme</li>
+        <li>Construction de l'Union Européenne (traité de Maastricht 1992)</li>
+        <li>Mondialisation : échanges économiques et culturels mondiaux</li>
+        <li>Montée des puissances émergentes : Chine, Inde, Brésil</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="font-size:1.2rem;margin:2rem 0 1rem;font-weight:700;">📅 Chronologie essentielle</h3>
+  <div class="timeline" style="--tl-color:var(--accent-hist)">
+    <div class="tl-item" style="color:var(--accent-hist)">
+      <div class="tl-date">1914 – 1918</div>
+      <div class="tl-content"><strong>Première Guerre Mondiale</strong> — 10 millions de morts</div>
+    </div>
+    <div class="tl-item" style="color:var(--accent-hist)">
+      <div class="tl-date">1917</div>
+      <div class="tl-content"><strong>Révolution russe</strong> — naissance de l'URSS</div>
+    </div>
+    <div class="tl-item" style="color:var(--accent-hist)">
+      <div class="tl-date">1933</div>
+      <div class="tl-content"><strong>Hitler au pouvoir</strong> en Allemagne</div>
+    </div>
+    <div class="tl-item" style="color:var(--accent-hist)">
+      <div class="tl-date">1939 – 1945</div>
+      <div class="tl-content"><strong>Seconde Guerre Mondiale</strong> — 50 millions de morts, Shoah</div>
+    </div>
+    <div class="tl-item" style="color:var(--accent-hist)">
+      <div class="tl-date">1947</div>
+      <div class="tl-content"><strong>Début de la Guerre Froide</strong> — Doctrine Truman</div>
+    </div>
+    <div class="tl-item" style="color:var(--accent-hist)">
+      <div class="tl-date">1958</div>
+      <div class="tl-content"><strong>Ve République française</strong> — De Gaulle président</div>
+    </div>
+    <div class="tl-item" style="color:var(--accent-hist)">
+      <div class="tl-date">1962</div>
+      <div class="tl-content"><strong>Indépendance de l'Algérie</strong> — Accords d'Évian</div>
+    </div>
+    <div class="tl-item" style="color:var(--accent-hist)">
+      <div class="tl-date">1989</div>
+      <div class="tl-content"><strong>Chute du Mur de Berlin</strong></div>
+    </div>
+    <div class="tl-item" style="color:var(--accent-hist)">
+      <div class="tl-date">1991</div>
+      <div class="tl-content"><strong>Dissolution de l'URSS</strong> — fin de la Guerre Froide</div>
+    </div>
+    <div class="tl-item" style="color:var(--accent-hist)">
+      <div class="tl-date">2001</div>
+      <div class="tl-content"><strong>Attentats du 11 septembre</strong> — NY, Washington</div>
+    </div>
+  </div>
+
+  <!-- QUIZ HISTOIRE -->
+  <div class="quiz-section">
+    <h3>🎯 Quiz Histoire</h3>
+    <div class="quiz-q" id="qh1">
+      <p>1. Qui a lancé l'Appel du 18 juin 1940 ?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qh1','De Gaulle')">Pétain</button>
+        <button class="quiz-opt" onclick="checkQ(this,'correct','qh1','De Gaulle')">De Gaulle</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qh1','De Gaulle')">Churchill</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qh1','De Gaulle')">Roosevelt</button>
+      </div>
+      <p class="quiz-feedback" id="fb-qh1"></p>
+    </div>
+    <div class="quiz-q" id="qh2">
+      <p>2. Quand a eu lieu le débarquement en Normandie ?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qh2','6 juin 1944')">6 juin 1943</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qh2','6 juin 1944')">1er septembre 1944</button>
+        <button class="quiz-opt" onclick="checkQ(this,'correct','qh2','6 juin 1944')">6 juin 1944</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qh2','6 juin 1944')">8 mai 1945</button>
+      </div>
+      <p class="quiz-feedback" id="fb-qh2"></p>
+    </div>
+    <div class="quiz-q" id="qh3">
+      <p>3. Quelle crise de 1962 a failli déclencher une guerre nucléaire ?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qh3','Crise de Cuba')">Crise de Berlin</button>
+        <button class="quiz-opt" onclick="checkQ(this,'correct','qh3','Crise de Cuba')">Crise de Cuba</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qh3','Crise de Cuba')">Guerre de Corée</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qh3','Crise de Cuba')">Crise du canal de Suez</button>
+      </div>
+      <p class="quiz-feedback" id="fb-qh3"></p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============================== GÉOGRAPHIE ============================== -->
+<section id="geo" class="section-geo">
+<div class="section-wrap">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title" style="color:var(--accent-geo)">Géographie</h2>
+    <span class="section-icon">🌍</span>
+  </div>
+  <div style="height:4px;background:var(--accent-geo);border-radius:2px;margin-bottom:2.5rem;"></div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-geo)">Mondialisation</span>
+      <h3>La Mondialisation</h3>
+      <ul>
+        <li>Échanges mondiaux de biens, services, capitaux, personnes</li>
+        <li>FMN (Firmes Multinationales) : acteurs majeurs</li>
+        <li>Triade : USA, Europe, Japon/Asie pacifique</li>
+        <li>BRICS : Brésil, Russie, Inde, Chine, Afrique du Sud</li>
+        <li>Espaces intégrés vs espaces marginalisés</li>
+        <li>Mondialisation culturelle : homogénéisation et résistances</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-geo)">Inégalités</span>
+      <h3>Développement & Inégalités Mondiales</h3>
+      <ul>
+        <li><strong>IDH</strong> (Indice de Développement Humain) : de 0 à 1</li>
+        <li>Nord riche vs Sud en développement (nuance nécessaire)</li>
+        <li>Pays émergents : forte croissance (Chine, Inde, Brésil)</li>
+        <li>PMA : Pays les Moins Avancés (Afrique subsaharienne)</li>
+        <li>Inégalités au sein des pays riches eux-mêmes</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-geo)">France</span>
+      <h3>La France : Territoires & Aménagement</h3>
+      <ul>
+        <li>Déséquilibre Paris / province (métropolisation)</li>
+        <li>DOM-ROM : territoires d'outre-mer</li>
+        <li>ZRR et politiques d'aménagement du territoire</li>
+        <li>Littoraux : espaces attractifs et vulnérables</li>
+        <li>Massifs montagneux : Alpes, Pyrénées, Massif Central</li>
+        <li>Régions et intercommunalités</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-geo)">Environnement</span>
+      <h3>Risques & Développement Durable</h3>
+      <ul>
+        <li>Risque = aléa × vulnérabilité</li>
+        <li>Risques naturels : séismes, cyclones, inondations</li>
+        <li>Risques industriels et technologiques</li>
+        <li>Réchauffement climatique : causes et conséquences</li>
+        <li>Développement durable : répondre aux besoins présents sans compromettre l'avenir</li>
+        <li>COP et accords climatiques internationaux</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-geo)">Villes</span>
+      <h3>Urbanisation Mondiale</h3>
+      <ul>
+        <li>Plus de 50% de la population mondiale en ville</li>
+        <li>Mégapoles : +10 millions d'habitants</li>
+        <li>Étalement urbain et périurbanisation</li>
+        <li>Bidonvilles dans les pays en développement</li>
+        <li>Ségrégation spatiale et gentrification</li>
+        <li>Villes durables : mobilité, énergie, espaces verts</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-geo)">Énergie</span>
+      <h3>Ressources & Énergie</h3>
+      <ul>
+        <li>Énergies fossiles : pétrole, gaz, charbon (épuisables)</li>
+        <li>Énergies renouvelables : solaire, éolien, hydraulique</li>
+        <li>Nucléaire : faible CO₂ mais déchets radioactifs</li>
+        <li>Mix énergétique en France : 70% nucléaire</li>
+        <li>Conflits liés aux ressources (pétrole, eau)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- QUIZ GEO -->
+  <div class="quiz-section">
+    <h3>🎯 Quiz Géographie</h3>
+    <div class="quiz-q" id="qg1">
+      <p>1. Que signifie l'acronyme IDH ?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qg1','Indice de Développement Humain')">Indicateur de Développement Humain</button>
+        <button class="quiz-opt" onclick="checkQ(this,'correct','qg1','Indice de Développement Humain')">Indice de Développement Humain</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qg1','Indice de Développement Humain')">Indice de Démographie et d'Habitat</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qg1','Indice de Développement Humain')">Index de Déséquilibre Humanitaire</button>
+      </div>
+      <p class="quiz-feedback" id="fb-qg1"></p>
+    </div>
+    <div class="quiz-q" id="qg2">
+      <p>2. Qu'appelle-t-on une "mégapole" ?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qg2','ville de + 10 millions d\'habitants')">Une ville avec plus de 1 million d'habitants</button>
+        <button class="quiz-opt" onclick="checkQ(this,'correct','qg2','ville de + 10 millions d\'habitants')">Une ville avec plus de 10 millions d'habitants</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qg2','ville de + 10 millions d\'habitants')">Une capitale nationale</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qg2','ville de + 10 millions d\'habitants')">Un pays urbanisé à plus de 80%</button>
+      </div>
+      <p class="quiz-feedback" id="fb-qg2"></p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============================== SVT ============================== -->
+<section id="svt" class="section-svt">
+<div class="section-wrap">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title" style="color:var(--accent-svt)">SVT</h2>
+    <span class="section-icon">🔬</span>
+  </div>
+  <div style="height:4px;background:var(--accent-svt);border-radius:2px;margin-bottom:2.5rem;"></div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-svt)">Génétique</span>
+      <h3>ADN & Génétique</h3>
+      <ul>
+        <li><strong>ADN :</strong> molécule portant l'information génétique</li>
+        <li>ADN → ARN → Protéine (expression des gènes)</li>
+        <li><strong>Gène :</strong> portion d'ADN codant une protéine</li>
+        <li><strong>Allèle :</strong> version différente d'un gène</li>
+        <li><strong>Dominant / Récessif :</strong> un allèle peut masquer l'autre</li>
+        <li><strong>Mutation :</strong> modification accidentelle de l'ADN</li>
+        <li><strong>Méiose :</strong> division cellulaire → gamètes (23 chromosomes)</li>
+        <li><strong>Mitose :</strong> division cellulaire → 2 cellules identiques (46 chr.)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-svt)">Corps humain</span>
+      <h3>Système Nerveux & Réflexes</h3>
+      <ul>
+        <li>SNC : cerveau + moelle épinière</li>
+        <li>SNP : nerfs sensitifs et moteurs</li>
+        <li>Arc réflexe : récepteur → nerf sensitif → moelle → nerf moteur → effecteur</li>
+        <li>Synapse : jonction entre deux neurones</li>
+        <li>Neurotransmetteurs : transportent le message chimique</li>
+        <li>Drogues et alcool perturbent les synapses</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-svt)">Évolution</span>
+      <h3>Évolution des Espèces</h3>
+      <ul>
+        <li>Darwin : sélection naturelle (survie du plus adapté)</li>
+        <li>Ancêtre commun → diversification → espèces actuelles</li>
+        <li>Preuves : fossiles, anatomie comparée, ADN</li>
+        <li>Homologie de structures : même organe, fonctions différentes</li>
+        <li>L'Homme appartient aux primates (Hominidés)</li>
+        <li>Bipédie + volume crânien = caractères humains</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-svt)">Écologie</span>
+      <h3>Écosystèmes & Biodiversité</h3>
+      <ul>
+        <li><strong>Écosystème :</strong> milieu + êtres vivants + interactions</li>
+        <li>Chaînes alimentaires → réseaux trophiques</li>
+        <li>Producteurs → Consommateurs primaires → C. secondaires</li>
+        <li>Biodiversité : spécifique, génétique, écosystémique</li>
+        <li>Menaces : déforestation, pollution, changement climatique</li>
+        <li>Services écosystémiques : pollinisation, épuration de l'eau…</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-svt)">Immunologie</span>
+      <h3>Immunité & Santé</h3>
+      <ul>
+        <li><strong>Immunité innée :</strong> défense rapide, non spécifique (inflammation)</li>
+        <li><strong>Immunité adaptative :</strong> lente, spécifique, mémoire</li>
+        <li>Lymphocytes B → anticorps</li>
+        <li>Lymphocytes T → destruction des cellules infectées</li>
+        <li>Vaccination : prépare le système immunitaire sans maladie</li>
+        <li>Antigène : molécule étrangère reconnue par le système immunitaire</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-svt)">Géologie</span>
+      <h3>Tectonique des Plaques</h3>
+      <ul>
+        <li>Lithosphère divisée en plaques tectoniques</li>
+        <li>Convergence → subduction ou collision (montagnes)</li>
+        <li>Divergence → rifts, dorsales océaniques</li>
+        <li>Séismes : libération d'énergie aux failles</li>
+        <li>Volcans : zones de subduction ou points chauds</li>
+        <li>Pangée : continent unique il y a 250 millions d'ans</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- QUIZ SVT -->
+  <div class="quiz-section">
+    <h3>🎯 Quiz SVT</h3>
+    <div class="quiz-q" id="qs1">
+      <p>1. Quelle molécule porte l'information génétique dans le noyau des cellules ?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qs1','ADN')">ARN</button>
+        <button class="quiz-opt" onclick="checkQ(this,'correct','qs1','ADN')">ADN</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qs1','ADN')">Protéine</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qs1','ADN')">Chromosome</button>
+      </div>
+      <p class="quiz-feedback" id="fb-qs1"></p>
+    </div>
+    <div class="quiz-q" id="qs2">
+      <p>2. La vaccination agit en :</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qs2','préparant le système immunitaire')">Tuant directement les virus</button>
+        <button class="quiz-opt" onclick="checkQ(this,'correct','qs2','préparant le système immunitaire')">Préparant le système immunitaire (mémoire)</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qs2','préparant le système immunitaire')">Remplaçant les globules blancs</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qs2','préparant le système immunitaire')">Renforçant l'ADN</button>
+      </div>
+      <p class="quiz-feedback" id="fb-qs2"></p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============================== PHYSIQUE-CHIMIE ============================== -->
+<section id="physique" class="section-physique">
+<div class="section-wrap">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title" style="color:var(--accent-physique)">Physique-Chimie</h2>
+    <span class="section-icon">⚗️</span>
+  </div>
+  <div style="height:4px;background:var(--accent-physique);border-radius:2px;margin-bottom:2.5rem;"></div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-physique)">Électricité</span>
+      <h3>Électricité : Lois Fondamentales</h3>
+      <div class="formule-box" style="color:var(--accent-physique)">U = R × I (loi d'Ohm)</div>
+      <div class="formule-box" style="color:var(--accent-physique)">P = U × I (puissance électrique)</div>
+      <div class="formule-box" style="color:var(--accent-physique)">E = P × t (énergie consommée)</div>
+      <ul style="margin-top:0.75rem;">
+        <li>Série : I identique, U se partage</li>
+        <li>Parallèle : U identique, I se partage</li>
+        <li>Unités : V (volt), A (ampère), Ω (ohm), W (watt), J (joule)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-physique)">Mécanique</span>
+      <h3>Forces & Mouvements</h3>
+      <div class="formule-box" style="color:var(--accent-physique)">P = m × g (poids, g ≈ 10 N/kg)</div>
+      <div class="formule-box" style="color:var(--accent-physique)">v = d / t (vitesse)</div>
+      <div class="formule-box" style="color:var(--accent-physique)">F = m × a (2e loi de Newton)</div>
+      <ul style="margin-top:0.75rem;">
+        <li>Mouvement uniforme : vitesse constante</li>
+        <li>Mouvement accéléré / décéléré</li>
+        <li>Unités : N (newton), m/s, m/s²</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-physique)">Chimie</span>
+      <h3>Atomes & Molécules</h3>
+      <ul>
+        <li>Atome : noyau (protons + neutrons) + électrons</li>
+        <li>Numéro atomique Z = nombre de protons</li>
+        <li>Molécule : assemblage d'atomes liés</li>
+        <li>Tableau périodique : éléments classés par Z</li>
+        <li>Ion : atome qui a gagné ou perdu des électrons</li>
+        <li>pH : mesure l'acidité (0-7 acide, 7 neutre, 7-14 basique)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-physique)">Optique</span>
+      <h3>Optique & Lumière</h3>
+      <ul>
+        <li>Lumière blanche = spectre de couleurs (rouge → violet)</li>
+        <li>Réflexion : angle d'incidence = angle de réflexion</li>
+        <li>Réfraction : changement de milieu → déviation</li>
+        <li>Lentille convergente : foyer, image réelle ou virtuelle</li>
+        <li>Spectre lumineux : spectroscope décompose la lumière</li>
+        <li>Vitesse de la lumière : 3×10⁸ m/s dans le vide</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-physique)">Réactions</span>
+      <h3>Réactions Chimiques</h3>
+      <ul>
+        <li>Réactifs → Produits</li>
+        <li>Conservation de la masse (Lavoisier)</li>
+        <li>Équilibrer une équation : même nombre d'atomes de chaque côté</li>
+        <li>Combustion : réaction avec O₂</li>
+        <li>Exemples : C + O₂ → CO₂ (combustion du carbone)</li>
+        <li>Oxydation, réduction, neutralisation acide-base</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:var(--accent-physique)">Ondes</span>
+      <h3>Ondes & Sons</h3>
+      <ul>
+        <li>Son : onde mécanique (besoin d'un milieu)</li>
+        <li>Fréquence en Hz : graves (basses fréq.) / aigus (hautes fréq.)</li>
+        <li>Vitesse du son dans l'air : ≈ 340 m/s</li>
+        <li>Effet Doppler : source qui se rapproche → son plus aigu</li>
+        <li>Ondes électromagnétiques : se propagent dans le vide</li>
+      </ul>
+      <div class="formule-box" style="color:var(--accent-physique)">v = f × λ (vitesse = fréquence × longueur d'onde)</div>
+    </div>
+  </div>
+
+  <!-- QUIZ PHYSIQUE -->
+  <div class="quiz-section">
+    <h3>🎯 Quiz Physique-Chimie</h3>
+    <div class="quiz-q" id="qp1">
+      <p>1. Si la résistance d'un circuit est de 20 Ω et l'intensité de 3 A, quelle est la tension ?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qp1','60 V')">6,6 V</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qp1','60 V')">23 V</button>
+        <button class="quiz-opt" onclick="checkQ(this,'correct','qp1','60 V')">60 V</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qp1','60 V')">0,15 V</button>
+      </div>
+      <p class="quiz-feedback" id="fb-qp1"></p>
+    </div>
+    <div class="quiz-q" id="qp2">
+      <p>2. Qu'est-ce qui caractérise un mouvement uniforme ?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qp2','vitesse constante')">Accélération constante</button>
+        <button class="quiz-opt" onclick="checkQ(this,'correct','qp2','vitesse constante')">Vitesse constante</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qp2','vitesse constante')">Force nulle</button>
+        <button class="quiz-opt" onclick="checkQ(this,'wrong','qp2','vitesse constante')">Trajectoire rectiligne uniquement</button>
+      </div>
+      <p class="quiz-feedback" id="fb-qp2"></p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============================== MÉTHODES ============================== -->
+<section id="methodes">
+<div class="section-wrap">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2 class="section-title">Méthodes & Conseils</h2>
+    <span class="section-icon">✏️</span>
+  </div>
+  <div style="height:4px;background:var(--text);border-radius:2px;margin-bottom:2.5rem;"></div>
+
+  <div class="two-cols" style="margin-bottom:2rem;">
+    <div class="methode-box">
+      <h4>Le Jour du Brevet</h4>
+      <ol>
+        <li>Lire toutes les questions avant de commencer</li>
+        <li>Commencer par ce que vous maîtrisez</li>
+        <li>Gérer son temps : ~1 min par point</li>
+        <li>Vérifier les unités en sciences</li>
+        <li>Relire attentivement avant de rendre</li>
+        <li>Soigner la présentation et l'écriture</li>
+      </ol>
+    </div>
+    <div class="methode-box">
+      <h4>Réviser Efficacement</h4>
+      <ol>
+        <li>Révisions actives : se tester plutôt que relire</li>
+        <li>Flashcards pour les définitions et dates</li>
+        <li>Fiches synthèse d'une page max par thème</li>
+        <li>Espacer les révisions (courbe de l'oubli)</li>
+        <li>Alterner les matières pour rester concentré</li>
+        <li>Dormir suffisamment : le sommeil consolide la mémoire</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-tag" style="background:#1a1a2e">Commentaire</span>
+      <h3>Analyser un Document en Histoire-Géo</h3>
+      <ul>
+        <li><strong>Nature :</strong> carte, graphique, texte, photo ?</li>
+        <li><strong>Source :</strong> auteur, date, contexte de publication</li>
+        <li><strong>Thème :</strong> de quoi parle-t-il ?</li>
+        <li><strong>Idées principales :</strong> 2-3 informations essentielles</li>
+        <li><strong>Limites :</strong> ce que le document ne montre pas</li>
+        <li>Utiliser le vocabulaire de la discipline</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:#1a1a2e">Démarche</span>
+      <h3>La Démarche Scientifique (SVT / Physique)</h3>
+      <ul>
+        <li><strong>Observation :</strong> décrire ce qu'on voit</li>
+        <li><strong>Problème :</strong> formuler une question</li>
+        <li><strong>Hypothèse :</strong> proposition à tester</li>
+        <li><strong>Expérience :</strong> protocole et témoin</li>
+        <li><strong>Résultats :</strong> décrire précisément</li>
+        <li><strong>Conclusion :</strong> valider ou rejeter l'hypothèse</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:#1a1a2e">Calcul</span>
+      <h3>Présenter un Calcul en Maths/Physique</h3>
+      <ul>
+        <li>Écrire la formule littérale avant les valeurs</li>
+        <li>Remplacer en précisant les unités</li>
+        <li>Effectuer le calcul en montrant les étapes</li>
+        <li>Encadrer ou souligner le résultat</li>
+        <li>Vérifier que la réponse est cohérente</li>
+        <li>Rédiger une phrase-réponse complète</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag" style="background:#1a1a2e">Planning</span>
+      <h3>Planning de Révision Idéal</h3>
+      <ul>
+        <li>J-30 : inventaire des notions à revoir</li>
+        <li>J-20 : révisions thématiques par matière</li>
+        <li>J-10 : annales et exercices</li>
+        <li>J-3 : révisions légères, fiches synthèse</li>
+        <li>J-1 : relecture des fiches + repos</li>
+        <li>Jour J : arriver reposé, confiant !</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="highlight-box success" style="margin-top:2rem;">
+    <p>💡 <strong>Le secret du 20/20 :</strong> Au brevet, la présentation, le soin apporté à la copie et la rigueur des raisonnements comptent autant que les bonnes réponses. Une réponse partielle mais bien argumentée vaut plus qu'une réponse juste mal rédigée.</p>
+  </div>
+</div>
+</section>
+
+<!-- ============================== GRAND QUIZ FINAL ============================== -->
+<section id="quiz" style="background:var(--text);color:var(--bg);padding:4rem 0;">
+<div class="section-wrap">
+  <div class="section-header" style="border-bottom-color:rgba(255,255,255,0.15);">
+    <span class="section-num" style="color:rgba(255,255,255,0.4)">08</span>
+    <h2 class="section-title" style="color:var(--bg)">Quiz Final Toutes Matières</h2>
+    <span class="section-icon">🏆</span>
+  </div>
+
+  <div id="quiz-container">
+    <div id="quiz-start" style="text-align:center;padding:3rem 0;">
+      <p style="font-size:1.1rem;opacity:0.7;margin-bottom:0.5rem;">20 questions — toutes matières</p>
+      <p style="font-family:'Instrument Serif',serif;font-size:3rem;margin-bottom:2rem;" id="quiz-score-display">Score : 0 / 0</p>
+      <button onclick="startFullQuiz()" style="padding:1rem 3rem;background:var(--accent-math);color:#fff;border:none;border-radius:8px;font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">🚀 Lancer le Quiz</button>
+    </div>
+    <div id="quiz-play" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;">
+        <span style="font-size:0.8rem;opacity:0.5;font-family:'JetBrains Mono',monospace;" id="q-progress">Question 1 / 20</span>
+        <span style="font-weight:700;color:var(--accent-svt)" id="q-score">Score: 0</span>
+      </div>
+      <div style="background:rgba(255,255,255,0.08);height:4px;border-radius:2px;margin-bottom:2rem;overflow:hidden;">
+        <div id="q-bar" style="height:100%;background:var(--accent-svt);width:0;transition:width 0.4s;border-radius:2px;"></div>
+      </div>
+      <div id="q-matiere" style="font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;opacity:0.5;margin-bottom:0.75rem;"></div>
+      <p id="q-text" style="font-size:1.1rem;font-weight:700;margin-bottom:1.5rem;line-height:1.5;"></p>
+      <div id="q-opts" style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;"></div>
+      <p id="q-feedback" style="margin-top:1rem;font-size:0.85rem;font-weight:700;min-height:1.5rem;"></p>
+      <button id="q-next" onclick="nextQuestion()" style="display:none;margin-top:1.5rem;padding:0.75rem 2rem;background:rgba(255,255,255,0.1);color:var(--bg);border:1px solid rgba(255,255,255,0.2);border-radius:8px;font-family:'Syne',sans-serif;font-weight:700;cursor:pointer;">Question suivante →</button>
+    </div>
+    <div id="quiz-result" style="display:none;text-align:center;padding:3rem 0;">
+      <p style="font-size:4rem;margin-bottom:0.5rem;" id="result-emoji">🏆</p>
+      <p style="font-family:'Instrument Serif',serif;font-size:3.5rem;margin-bottom:0.5rem;" id="result-score"></p>
+      <p style="opacity:0.7;margin-bottom:2rem;" id="result-msg"></p>
+      <button onclick="startFullQuiz()" style="padding:0.75rem 2rem;background:var(--accent-fr);color:#fff;border:none;border-radius:8px;font-family:'Syne',sans-serif;font-weight:700;cursor:pointer;">🔄 Recommencer</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <h3>Bon courage pour le Brevet 2026 ! 🎓</h3>
+  <p style="margin-top:0.5rem;">Site de révision — toutes les informations sont basées sur le programme officiel de 3ème.</p>
+  <p style="margin-top:0.25rem;font-size:0.75rem;opacity:0.4;">Révisez régulièrement, dormez bien, et faites confiance à votre travail ✨</p>
+</footer>
+
+<!-- TRACKER -->
+<button id="tracker" onclick="document.getElementById('counter-modal').classList.toggle('open')">
+  <span>📊</span> <span id="tracker-pct">Progression</span>
+</button>
+
+<!-- MODAL PROGRESSION -->
+<div id="counter-modal">
+  <div class="counter-panel">
+    <h2>📊 Ta progression</h2>
+    <p>Questions correctement répondues par matière</p>
+    <div class="progress-items">
+      <div class="progress-item">
+        <label style="color:var(--accent-math)">📐 Maths</label>
+        <div class="progress-track"><div class="progress-fill" id="prog-math" style="background:var(--accent-math);width:0%"></div></div>
+        <span class="progress-pct" id="pct-math" style="color:var(--accent-math)">0%</span>
+      </div>
+      <div class="progress-item">
+        <label style="color:var(--accent-fr)">📖 Français</label>
+        <div class="progress-track"><div class="progress-fill" id="prog-fr" style="background:var(--accent-fr);width:0%"></div></div>
+        <span class="progress-pct" id="pct-fr" style="color:var(--accent-fr)">0%</span>
+      </div>
+      <div class="progress-item">
+        <label style="color:var(--accent-hist)">🏛️ Histoire</label>
+        <div class="progress-track"><div class="progress-fill" id="prog-hist" style="background:var(--accent-hist);width:0%"></div></div>
+        <span class="progress-pct" id="pct-hist" style="color:var(--accent-hist)">0%</span>
+      </div>
+      <div class="progress-item">
+        <label style="color:var(--accent-geo)">🌍 Géo</label>
+        <div class="progress-track"><div class="progress-fill" id="prog-geo" style="background:var(--accent-geo);width:0%"></div></div>
+        <span class="progress-pct" id="pct-geo" style="color:var(--accent-geo)">0%</span>
+      </div>
+      <div class="progress-item">
+        <label style="color:var(--accent-svt)">🔬 SVT</label>
+        <div class="progress-track"><div class="progress-fill" id="prog-svt" style="background:var(--accent-svt);width:0%"></div></div>
+        <span class="progress-pct" id="pct-svt" style="color:var(--accent-svt)">0%</span>
+      </div>
+      <div class="progress-item">
+        <label style="color:var(--accent-physique)">⚗️ Physique</label>
+        <div class="progress-track"><div class="progress-fill" id="prog-phy" style="background:var(--accent-physique);width:0%"></div></div>
+        <span class="progress-pct" id="pct-phy" style="color:var(--accent-physique)">0%</span>
+      </div>
+    </div>
+    <button class="close-modal" onclick="document.getElementById('counter-modal').classList.remove('open')">Fermer</button>
+  </div>
+</div>
+
+<script>
+// LOADER
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const l = document.getElementById('loader');
+    l.style.opacity = '0';
+    setTimeout(() => l.style.display = 'none', 600);
+  }, 1600);
+});
+
+// SCROLL PROGRESS
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+});
+
+// ACCORDION
+function toggleAcc(btn) {
+  const body = btn.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  btn.classList.toggle('open', !isOpen);
+  body.classList.toggle('open', !isOpen);
+}
+
+// SCORE TRACKING
+let totalScore = 0;
+let scores = { math: [0,3], fr: [0,3], hist: [0,3], geo: [0,2], svt: [0,2], phy: [0,2] };
+
+function checkQ(btn, type, qid, correct) {
+  const container = document.getElementById(qid);
+  if (container.dataset.answered) return;
+  container.dataset.answered = '1';
+  const opts = container.querySelectorAll('.quiz-opt');
+  opts.forEach(o => o.style.pointerEvents = 'none');
+  const fb = document.getElementById('fb-' + qid);
+  fb.classList.add('show');
+
+  // Determine subject
+  const subj = qid.startsWith('qm') ? 'math' : qid.startsWith('qf') ? 'fr' : qid.startsWith('qh') ? 'hist' : qid.startsWith('qg') ? 'geo' : qid.startsWith('qs') ? 'svt' : 'phy';
+
+  if (type === 'correct') {
+    btn.classList.add('correct');
+    fb.style.color = 'var(--accent-svt)';
+    fb.textContent = '✅ Correct ! ' + correct;
+    totalScore++;
+    scores[subj][0]++;
+    document.getElementById('nav-score').textContent = '🏆 Score: ' + totalScore;
+  } else {
+    btn.classList.add('wrong');
+    fb.style.color = 'var(--accent-math)';
+    fb.textContent = '❌ Faux. La bonne réponse : ' + correct;
+    // highlight correct
+    opts.forEach(o => { if (o.onclick.toString().includes("'correct'")) o.classList.add('correct'); });
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  const map = { math:'math', fr:'fr', hist:'hist', geo:'geo', svt:'svt', phy:'phy' };
+  for (const [k,v] of Object.entries(scores)) {
+    const pct = v[1] > 0 ? Math.round(v[0]/v[1]*100) : 0;
+    const el = document.getElementById('prog-'+k);
+    const pctEl = document.getElementById('pct-'+k);
+    if (el) { el.style.width = pct + '%'; }
+    if (pctEl) pctEl.textContent = pct + '%';
+  }
+}
+
+// ====== FULL QUIZ ======
+const allQuestions = [
+  { m:"📐 Maths", q:"Quelle est la formule de l'aire d'un disque ?", opts:["A = 2πr","A = πr²","A = πd","A = r²/π"], ans:1 },
+  { m:"📐 Maths", q:"Factoriser : x² - 9", opts:["(x-3)²","(x+9)(x-9)","(x+3)(x-3)","x(x-9)"], ans:2 },
+  { m:"📐 Maths", q:"Si f(x) = 3x - 7, quelle est la valeur de f(4) ?", opts:["5","7","12","19"], ans:0 },
+  { m:"📖 Français", q:"Quel est le type de narration dans 'Je marchais dans la forêt' ?", opts:["Narrateur omniscient","Narrateur interne","Narrateur externe","Focalisation zéro"], ans:1 },
+  { m:"📖 Français", q:"'Rome, l'unique objet de mon ressentiment' — cette répétition s'appelle :", opts:["Hyperbole","Anaphore","Métaphore","Antithèse"], ans:1 },
+  { m:"📖 Français", q:"Quel connecteur logique exprime l'opposition ?", opts:["Donc","Car","Cependant","Ainsi"], ans:2 },
+  { m:"🏛️ Histoire", q:"En quelle année a été signé le Traité de Versailles ?", opts:["1918","1919","1920","1921"], ans:1 },
+  { m:"🏛️ Histoire", q:"Quel régime politique était la France entre 1940 et 1944 ?", opts:["République","Régime de Vichy","Empire","Monarchie"], ans:1 },
+  { m:"🏛️ Histoire", q:"Qui était le leader de l'URSS pendant la crise de Cuba ?", opts:["Staline","Brejnev","Khrouchtchev","Gorbatchev"], ans:2 },
+  { m:"🌍 Géographie", q:"Parmi ces pays, lequel fait partie des BRICS ?", opts:["Mexique","Indonésie","Inde","Turquie"], ans:2 },
+  { m:"🌍 Géographie", q:"Quelle formule définit le risque ?", opts:["Aléa + Vulnérabilité","Aléa × Vulnérabilité","Aléa / Vulnérabilité","Aléa - Vulnérabilité"], ans:1 },
+  { m:"🔬 SVT", q:"Combien de chromosomes contient une cellule humaine normale ?", opts:["23","44","46","48"], ans:2 },
+  { m:"🔬 SVT", q:"Quel type de cellule produit les anticorps ?", opts:["Lymphocytes T","Lymphocytes B","Macrophages","Plaquettes"], ans:1 },
+  { m:"🔬 SVT", q:"La bipédie est caractéristique de :", opts:["Tous les mammifères","Les primates","L'espèce humaine","Les hominidés en général"], ans:2 },
+  { m:"⚗️ Physique", q:"Quelle est la vitesse du son dans l'air ?", opts:["340 m/s","3×10⁸ m/s","1500 m/s","100 m/s"], ans:0 },
+  { m:"⚗️ Physique", q:"Dans un circuit en parallèle, quelle grandeur est identique dans toutes les branches ?", opts:["L'intensité","La résistance","La tension","La puissance"], ans:2 },
+  { m:"📐 Maths", q:"Un objet pèse 500 g. Quelle est son poids (g = 10 N/kg) ?", opts:["5 N","50 N","500 N","0,5 N"], ans:0 },
+  { m:"🏛️ Histoire", q:"Quand le mur de Berlin a-t-il été construit ?", opts:["1945","1955","1961","1968"], ans:2 },
+  { m:"🌍 Géographie", q:"Qu'est-ce que la métropolisation ?", opts:["La création de nouvelles villes","La concentration des richesses dans les grandes villes","La diminution des villes","Le mouvement rural"], ans:1 },
+  { m:"🔬 SVT", q:"Qu'est-ce qu'une mutation ?", opts:["Division cellulaire","Modification de l'ADN","Fusion de gènes","Copie exacte de l'ADN"], ans:1 },
+];
+
+let currentQ = 0, quizScore = 0, shuffled = [];
+
+function startFullQuiz() {
+  shuffled = [...allQuestions].sort(() => Math.random() - 0.5);
+  currentQ = 0; quizScore = 0;
+  document.getElementById('quiz-start').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'none';
+  document.getElementById('quiz-play').style.display = 'block';
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = shuffled[currentQ];
+  document.getElementById('q-progress').textContent = `Question ${currentQ+1} / ${shuffled.length}`;
+  document.getElementById('q-score').textContent = `Score: ${quizScore}`;
+  document.getElementById('q-bar').style.width = ((currentQ / shuffled.length) * 100) + '%';
+  document.getElementById('q-matiere').textContent = q.m;
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('q-feedback').textContent = '';
+  document.getElementById('q-next').style.display = 'none';
+  const optsDiv = document.getElementById('q-opts');
+  optsDiv.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.textContent = opt;
+    btn.style.cssText = `padding:0.75rem 1rem;border:1px solid rgba(255,255,255,0.15);border-radius:8px;background:rgba(255,255,255,0.05);color:var(--bg);font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer;text-align:left;transition:all 0.2s;`;
+    btn.onmouseenter = () => btn.style.background = 'rgba(255,255,255,0.1)';
+    btn.onmouseleave = () => { if (!btn.dataset.answered) btn.style.background = 'rgba(255,255,255,0.05)'; };
+    btn.onclick = () => answerQ(i, q.ans, btn);
+    optsDiv.appendChild(btn);
+  });
+}
+
+function answerQ(selected, correct, btn) {
+  const opts = document.querySelectorAll('#q-opts button');
+  opts.forEach(o => { o.style.pointerEvents = 'none'; o.dataset.answered = '1'; });
+  const fb = document.getElementById('q-feedback');
+  if (selected === correct) {
+    btn.style.background = 'rgba(22,163,74,0.3)';
+    btn.style.borderColor = 'var(--accent-svt)';
+    fb.style.color = '#4ade80';
+    fb.textContent = '✅ Bonne réponse !';
+    quizScore++;
+  } else {
+    btn.style.background = 'rgba(230,57,70,0.2)';
+    btn.style.borderColor = 'var(--accent-math)';
+    opts[correct].style.background = 'rgba(22,163,74,0.2)';
+    opts[correct].style.borderColor = 'var(--accent-svt)';
+    fb.style.color = '#f87171';
+    fb.textContent = '❌ Faux ! La bonne réponse était : ' + shuffled[currentQ].opts[correct];
+  }
+  document.getElementById('q-score').textContent = `Score: ${quizScore}`;
+  const nextBtn = document.getElementById('q-next');
+  nextBtn.style.display = 'block';
+  if (currentQ >= shuffled.length - 1) nextBtn.textContent = 'Voir les résultats 🏆';
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= shuffled.length) {
+    showResult();
+  } else {
+    showQuestion();
+  }
+}
+
+function showResult() {
+  document.getElementById('quiz-play').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'block';
+  const pct = Math.round(quizScore / shuffled.length * 100);
+  document.getElementById('result-score').textContent = `${quizScore} / ${shuffled.length}`;
+  document.getElementById('quiz-score-display').textContent = `Score : ${quizScore} / ${shuffled.length}`;
+  let emoji, msg;
+  if (pct >= 90) { emoji = '🏆'; msg = 'Exceptionnel ! Tu es prêt(e) pour le Brevet !'; }
+  else if (pct >= 75) { emoji = '⭐'; msg = 'Très bien ! Encore quelques révisions et c\'est parfait !'; }
+  else if (pct >= 60) { emoji = '👍'; msg = 'Bien ! Concentre-toi sur les points faibles.'; }
+  else if (pct >= 40) { emoji = '📚'; msg = 'Des bases solides, mais il faut réviser davantage !'; }
+  else { emoji = '💪'; msg = 'Courage ! Le Brevet s\'obtient avec du travail régulier.'; }
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-msg').textContent = msg;
+  document.getElementById('nav-score').textContent = '🏆 Score: ' + quizScore;
+}
+
+// Close modal on outside click
+document.getElementById('counter-modal').addEventListener('click', function(e) {
+  if (e.target === this) this.classList.remove('open');
+});
+</script>
+</body>
+</html>
